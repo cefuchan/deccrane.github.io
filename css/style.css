@@ -97,6 +97,7 @@ h1, h2, h3, h4, .btn, .nav-list > li > a, .sub-menu a, .lang a, .slide-title, .s
 .lang { display: flex; gap: 8px; }
 .lang a { color: var(--yellow); font-size: 16px; }
 .lang a:hover { color: var(--white); }
+.lang a.active { color: var(--white); }
 
 .main-nav { padding: 0 40px; }
 .nav-list { display: flex; flex-wrap: wrap; justify-content: space-between; }
@@ -285,6 +286,7 @@ h1, h2, h3, h4, .btn, .nav-list > li > a, .sub-menu a, .lang a, .slide-title, .s
     border-top: 1px solid rgba(0,0,0,.1); border-bottom: 1px solid rgba(0,0,0,.1);
   }
   .mobile-extra .lang a { font-size: 16px; }
+  .mobile-extra .lang a.active { color: var(--navy); }
 
   .hero { min-height: 0; max-height: none; }
   .slide { background-size: contain; background-position: center bottom; }

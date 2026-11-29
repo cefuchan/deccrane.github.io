@@ -118,19 +118,23 @@
   /* ---------- İletişim formu (send.php'ye AJAX) ---------- */
   const form = $("#contactForm");
   if (form) {
+    const TR = document.documentElement.lang === "tr";
+    const T = TR
+      ? { sending: "Gönderiliyor...", ok: "Mesajınız gönderildi. Teşekkür ederiz!", err: "Mesaj gönderilemedi. Lütfen info@deccrane.com adresine e-posta gönderin." }
+      : { sending: "Sending...", ok: "Your message has been sent. Thank you!", err: "Message could not be sent. Please email info@deccrane.com." };
     const status = $(".form-status", form);
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const btn = $("button[type=submit]", form);
-      btn.disabled = true; status.className = "form-status"; status.textContent = "Sending...";
+      btn.disabled = true; status.className = "form-status"; status.textContent = T.sending;
       try {
         const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.ok === false) throw new Error(data.message || "Error");
-        status.classList.add("ok"); status.textContent = data.message || "Your message has been sent. Thank you!";
+        status.classList.add("ok"); status.textContent = data.message || T.ok;
         form.reset();
       } catch (err) {
-        status.classList.add("err"); status.textContent = "Message could not be sent. Please email info@deccrane.com.";
+        status.classList.add("err"); status.textContent = T.err;
       } finally { btn.disabled = false; }
     });
   }
@@ -150,10 +154,6 @@
     toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
   }
 
-  /* ---------- Dil seçimi ---------- */
-  $$(".lang a").forEach(a => a.addEventListener("click", e => {
-    const target = a.dataset.href;
-    if (target) return; // TR sayfaları eklendiğinde data-href ile yönlendirir
-    e.preventDefault();
-  }));
+  /* ---------- Dil seçimi ----------
+     TR/ENG bağlantıları her sayfada karşılık gelen dildeki sayfaya gider (HTML'de gerçek href). */
 })();
