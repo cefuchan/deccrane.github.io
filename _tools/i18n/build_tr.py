@@ -85,6 +85,16 @@ TITLE = {
  "yacht-products/tender-cranes": "TENDER BOT KREYNLERİ",
  "yacht-products/tender-davits": "TENDER BOT MATAFORALARI",
 }
+# Google başlık / açıklama istisnaları (kısa, uzun veya tekrar eden olanlar için)
+TITLE_TAG = {"thrusters/tunnel-thrusters-1": "TUNNEL THRUSTERS – Baş ve Kıç Pervaneler"}
+DESC = {
+ "about-dec": "DEC Crane hakkında: 55 yılı aşkın tecrübeyle deniz kreynleri, güverte vinçleri, ırgatlar ve gemi ekipmanları üreten DEC CRANE'i tanıyın.",
+ "marine-cranes": "DEC Crane güverte kreynleri: AHC katlanır bomlu, sabit bomlu, teleskopik, hortum, ambar kapağı, monoray, servis ve yat tender kreynleri.",
+ "thrusters": "DEC Crane sevk sistemleri: gemi, römorkör ve mega yatlar için 22–500 kW elektrik veya hidrolik tahrikli tünel itici, baş ve kıç pervaneler.",
+ "marine-cranes/tender-crane-for-yachts": "Yatlar için DEC tender kreynleri: sabit, katlanır ve teleskopik bomlu, 454–10.000 kg kapasiteli, kompakt ve sessiz çalışan kreyn çözümleri.",
+ "marine-winches/shiplift-systems": "DEC Crane SHIPLIFT SİSTEMİ – 55 yılı aşkın tecrübesiyle DEC CRANE, deniz kreynleri, vinçler, ırgatlar ve gemi ekipmanları üreticisidir.",
+}
+
 # Menüdeki üst başlıklar (orijinaldeki kısaltmalarla)
 NAV_TOP = {
  "MARINE WINCHES": "GÜVERTE VİNÇLERİ", "MARINE CRANES": "GÜVERTE KREYNLERİ",
@@ -263,7 +273,8 @@ def make_tr_page(key):
     else:
         kids = [TITLE[k] for k in MAP if k.startswith(key + "/")]
         desc = "DEC Crane %s: %s." % (TITLE[key], ", ".join(kids))
-    fix_meta(soup, "%s | DEC Crane" % TITLE[key], desc, tr_url(key))
+    desc = DESC.get(key, desc)
+    fix_meta(soup, "%s | DEC Crane" % TITLE_TAG.get(key, TITLE[key]), desc, tr_url(key))
     add_hreflang(soup, key)
     set_lang_switch(soup, prefix, key, "tr")
     form = soup.select_one("#contactForm")

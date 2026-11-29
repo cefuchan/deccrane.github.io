@@ -95,7 +95,8 @@
   if (links.length) {
     const lb = document.createElement("div");
     lb.className = "lightbox";
-    lb.innerHTML = '<button class="lb-btn lb-close" aria-label="Kapat">&times;</button><button class="lb-btn lb-prev" aria-label="Önceki">&#8249;</button><img alt=""><button class="lb-btn lb-next" aria-label="Sonraki">&#8250;</button>';
+    const L = document.documentElement.lang === "tr" ? ["Kapat", "Önceki", "Sonraki"] : ["Close", "Previous", "Next"];
+    lb.innerHTML = '<button class="lb-btn lb-close" aria-label="' + L[0] + '">&times;</button><button class="lb-btn lb-prev" aria-label="' + L[1] + '">&#8249;</button><img alt=""><button class="lb-btn lb-next" aria-label="' + L[2] + '">&#8250;</button>';
     document.body.appendChild(lb);
     const img = $("img", lb);
     let i = 0;
