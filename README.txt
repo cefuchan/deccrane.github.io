@@ -14,3 +14,9 @@ Dil desteği (TR / EN)
 - TR sayfaları EN sayfalardan üretilir: bir EN sayfayı değiştirdikten sonra depo kökünde
   "python3 _tools/i18n/build_tr.py ." çalıştırın. (_tools klasörü yayına çıkmaz.)
 - İletişim formu dil bilgisini (lang=tr) gönderir; send.php yanıtları o dilde döner.
+
+Blog
+- /tr/blog/ ve /en/blog/ altında; footer'daki "Blog" bağlantısıyla açılır.
+- Yazılar _tools/blog/posts.py dosyasında (TR + EN). Yeni yazı eklemek için oraya bir kayıt ekleyip:
+  python3 _tools/i18n/build_tr.py . && python3 _tools/blog/build_blog.py .
+  Betik liste sayfalarını, yazı sayfalarını, hreflang/JSON-LD etiketlerini ve sitemap.xml'i günceller.

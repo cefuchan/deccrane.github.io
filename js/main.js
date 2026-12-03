@@ -157,4 +157,12 @@
 
   /* ---------- Dil seçimi ----------
      TR/ENG bağlantıları her sayfada karşılık gelen dildeki sayfaya gider (HTML'de gerçek href). */
+
+  /* ---------- Blog kategori filtresi ---------- */
+  const chips = $$(".blog-filters .chip");
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    const f = chip.dataset.filter;
+    chips.forEach(c => c.classList.toggle("active", c === chip));
+    $$(".blog-list .post-card").forEach(card => { card.hidden = f !== "*" && card.dataset.cat !== f; });
+  }));
 })();

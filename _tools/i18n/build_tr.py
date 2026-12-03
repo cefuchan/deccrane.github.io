@@ -198,6 +198,8 @@ def relink_to_tr(soup, prefix):
         if h in (prefix, "./", prefix + "index.html") and a.name == "a":
             a["href"] = prefix + "tr/"; continue
         m = re.match(r"^en/(.+?)/?$", rest)
+        if m and (m.group(1) == "blog" or m.group(1).startswith("blog/")):
+            a["href"] = prefix + "tr/" + m.group(1) + "/"; continue
         if m and m.group(1) in MAP:
             a["href"] = prefix + "tr/" + MAP[m.group(1)] + "/"
 
